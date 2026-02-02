@@ -1,2 +1,50 @@
-We want to write a program that stores user information and writes it as a list. 
-This list includes first name - last name - job - city - phone number - national code - car and country.
+class Person:
+    def __init__(self, id, name, family):
+        self.id = id
+        self.name = name
+        self.family = family
+
+
+    def sign_up(self):
+        return f"{self.id} {self.name} {self.family} user sign up"
+
+
+    def sign_in(self):
+        return f"{self.name} user sign in"
+
+
+    def __str__(self):
+        return f"{self.id} {self.name} {self.family} user information"
+    
+    
+class Character(Person):
+    def __init__(self,id,address): 
+        self.id = id
+        self.address = address
+    def save(self):
+        return f"{self.id} {self.address}"
+
+  
+    class Number(Person):
+        def __init__(self, id, nationality):
+            self.id = id
+            self.nationality = nationality
+
+
+        def validate_re(self, re_code):
+            if not re_code:
+                return False
+            re_code = str(re_code).strip().upper()
+            if self.nationality.lower() in re_code.lower() == "iranian":
+                if not regex_module.match('^\d{10}$', e_code):
+                    raise InvalidNumberError("your national code must be 10 digit")
+                return True
+
+
+
+class Favorite(Person):
+    def __init__(self, favorit_object):
+        self.favorit_object = favorit_object
+
+    def list_favorit(self):
+        print(self.favorit_object)
